@@ -1,4 +1,4 @@
-import json, math, re, shutil, sys, uuid
+import json, math, os, re, shutil, sys, uuid
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
@@ -51,7 +51,7 @@ def download(work, mode):
     sizes = 0
     expected = None
     for kind, selector in (
-        ("video", "bv[ext=mp4][vcodec^=avc1][height<=720]/bv[height<=720]/b[height<=720]"),
+        ("video", "b[ext=mp4][vcodec^=avc1][height<=720]/b[ext=mp4][vcodec^=avc1][width<=720]/bv[ext=mp4][vcodec^=avc1][height<=720]/bv[ext=mp4][vcodec^=avc1][width<=720]/b[height<=720]/b[width<=720]/bv[height<=720]/bv[width<=720]"),
         ("audio", "ba[ext=m4a]/ba"),
     ):
         print(("映像" if kind == "video" else "音声") + "を取得中…", flush=True)
@@ -62,6 +62,10 @@ def download(work, mode):
         def filter_video(info, *, incomplete=False):
             if info.get("is_live") or info.get("live_status") in ("is_live", "is_upcoming"):
                 return "ライブ配信は対象外"
+            if info.get("availability") in ("private", "needs_auth", "subscriber_only", "premium_only"):
+                return "認証または限定公開の動画は対象外"
+            if info.get("has_drm") is True:
+                return "保護された動画は対象外"
             return None
         options = dict(format=selector, outtmpl=str(work / (kind + ".%(ext)s")),
             noplaylist=True, quiet=True, no_warnings=True, logger=Quiet(),
@@ -89,6 +93,14 @@ def download(work, mode):
         if sizes > LIMIT:
             raise OffplayError("取得容量上限（500MiB）に到達")
         path.rename(work / (kind + ".input"))
+        if kind == "video" and info.get("acodec") not in (None, "none", ""):
+            # A combined format already contains the audio; do not contact the service twice.
+            try:
+                os.link(work / "video.input", work / "audio.input")
+            except OSError:
+                shutil.copyfile(work / "video.input", work / "audio.input")
+            print("映像・音声一体型を取得しました。音声の再取得は不要です。", flush=True)
+            break
     title = info.get("title") or "動画"
     title = re.sub(r'[\\/:*?"<>|\x00-\x1f\x7f]', "_", title).strip(" .")[:80] or "動画"
     title = title.encode("utf-8")[:180].decode("utf-8", errors="ignore").strip(" .") or "動画"
@@ -139,10 +151,12 @@ if __name__ == "__main__":
         print("中止しました", file=sys.stderr); sys.exit(1)
     except Exception as exc:
         msg = str(exc)
-        if isinstance(exc, ValueError) and not any(c in msg for c in ("http", "/", "\\n")):
+        if isinstance(exc, OffplayError):
             print(msg, file=sys.stderr)
-        elif any(s in msg for s in ("403", "429", "401", "Sign in", "sign in")):
+        elif any(s in msg.lower() for s in ("403", "429", "401", "sign in", "login", "members-only", "private video", "not available in your country", "drm")):
             print("配信元のアクセス制限がありました。再試行せず終了します。", file=sys.stderr)
+        elif "requested format" in msg.lower() or "no video formats" in msg.lower():
+            print("利用可能な映像・音声形式が見つかりません。", file=sys.stderr)
         elif isinstance(exc, ModuleNotFoundError) and exc.name == "yt_dlp":
             print("yt-dlpが未インストールです。", file=sys.stderr)
         else:
