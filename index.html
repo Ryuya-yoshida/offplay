@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f9f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css"><title>OFFPLAY — マイライブラリ</title></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5.25 5.653c0-.856.917-1.398 1.667-.985l12.348 6.79a.625.625 0 0 1 0 1.084l-12.348 6.79c-.75.413-1.667-.13-1.667-.985V5.653Z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.75 7.5V6a2.25 2.25 0 0 1 2.25-2.25h3.75l3 3H18A2.25 2.25 0 0 1 20.25 9v9A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V7.5Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15m7.5-7.5h-15"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M3.75 15v3.75A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25V15M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M3.75 15v3.75A2.25 2.25 0 0 0 6 21h12a2.25 2.25 0 0 0 2.25-2.25V15M16.5 7.5 12 3m0 0L7.5 7.5M12 3v12"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-5.197-5.197m2.447-5.303a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><path d="M3 8.25h18M3 15.75h18M7.5 3v18m9-18v18M5.25 3h13.5A2.25 2.25 0 0 1 21 5.25v13.5A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V5.25A2.25 2.25 0 0 1 5.25 3Z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.3 3h3.4l.55 2.6 2.1.87 2.23-1.45L21 7.42l-1.45 2.23.87 2.1 2.58.55v3.4l-2.58.55-.87 2.1L21 20.58l-2.42 2.4-2.23-1.45-2.1.87-.55 2.6h-3.4l-.55-2.6-2.1-.87-2.23 1.45L3 20.58l1.45-2.23-.87-2.1L1 15.7v-3.4l2.58-.55.87-2.1L3 7.42l2.42-2.4 2.23 1.45 2.1-.87L10.3 3Z" transform="translate(2 0) scale(.833)"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3c3 2 6 3 9 3v5c0 5-3.8 8.8-9 10-5.2-1.2-9-5-9-10V6c3 0 6-1 9-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.3"/><rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.3"/><rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.3"/><rect x="13.75" y="13.75" width="6.5" height="6.5" rx="1.3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.75 6.75h16.5M9 6.75V4.5h6v2.25M6 6.75l.75 13.5h10.5L18 6.75M10 10v6m4-6v6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1.5 1.5a4 4 0 0 1-5.66-5.66l4-4A4 4 0 0 1 10 6m4 12a4 4 0 0 0 5.16-.84l4-4a4 4 0 0 0-5.66-5.66L16 9" transform="translate(2 2) scale(.83)"/></symbol>
+<symbol id="i-device" viewBox="0 0 24 24"><rect x="6.75" y="2.25" width="10.5" height="19.5" rx="2"/><path d="M10 18.75h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+<div class="layout">
+<aside class="sidebar"><a href="./" class="brand"><span class="brandmark"><svg><use href="#i-play"/></svg></span><span>offplay<span class="dot">.</span></span></a><nav aria-label="メインナビゲーション"><button data-page="library" class="nav active"><svg><use href="#i-folder"/></svg>ライブラリ</button><button data-page="add" class="nav"><svg><use href="#i-plus"/></svg>動画を追加</button><button data-page="settings" class="nav"><svg><use href="#i-settings"/></svg>設定</button></nav><div class="sidebottom"><svg><use href="#i-shield"/></svg><div><b>あなたの端末だけに</b><small>アカウント連携なし</small></div></div></aside>
+<main>
+<header class="mobilebrand"><a href="./" class="brand"><span class="brandmark"><svg><use href="#i-play"/></svg></span>offplay<span class="dot">.</span></a><button class="iconbtn" data-page="settings" aria-label="設定"><svg><use href="#i-settings"/></svg></button></header>
+<section id="library" class="page">
+<div class="heading"><div><h1>マイライブラリ</h1><p>保存した動画を、いつでも。</p></div><button class="primary desktop-add" data-page="add"><svg><use href="#i-plus"/></svg>動画を追加</button></div>
+<div class="stats"><div class="stat"><div class="stat-icon"><svg><use href="#i-film"/></svg></div><div><span class="subtle">保存済み動画</span><strong id="count">0<span> 本</span></strong></div></div><div class="stat"><div class="stat-icon"><svg><use href="#i-device"/></svg></div><div><span class="subtle">使用容量</span><strong id="size">0 MB</strong></div></div><div class="stat offline-stat"><div class="stat-icon"><svg><use href="#i-shield"/></svg></div><div><span class="subtle">保存方法</span><strong class="local-label">端末内</strong></div></div></div>
+<div class="mobile-actions"><button class="primary" data-page="add"><svg><use href="#i-plus"/></svg>動画を追加</button><button class="secondary" id="quickImport"><svg><use href="#i-import"/></svg>ファイル</button></div>
+<div class="section-heading"><h2>保存した動画</h2><div class="views"><button class="iconbtn selected" id="gridView" aria-pressed="true" aria-label="グリッド表示"><svg><use href="#i-grid"/></svg></button><button class="iconbtn" id="listView" aria-pressed="false" aria-label="リスト表示"><svg><use href="#i-list"/></svg></button></div></div>
+<div class="toolbar"><label class="search"><svg><use href="#i-search"/></svg><input type="search" id="search" placeholder="動画を検索" aria-label="動画を検索"></label><select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option><option value="title">タイトル順</option><option value="size">容量順</option></select></div>
+<div id="collection" class="collection"></div>
+</section>
+<section id="add" class="page" hidden>
+<div class="heading"><div><h1>動画を追加</h1><p>動画をこの端末に保存します。</p></div></div>
+<div class="panel"><div class="panel-title"><span class="stat-icon"><svg><use href="#i-link"/></svg></span><div><h2>URLから保存</h2><p>保存が許可された直接動画ファイルのURL</p></div></div><form id="urlForm"><label for="url">動画URL</label><input type="url" id="url" required placeholder="https://example.com/movie.mp4" inputmode="url"><p class="hint">MP4などの直接URLに対応。YouTubeの視聴ページは保存できません。</p><button class="primary wide" id="download"><svg><use href="#i-download"/></svg>保存する</button><button class="secondary wide" id="cancelDownload" type="button" hidden>キャンセル</button><div class="progress" id="progress" hidden><progress id="bar" max="100"></progress><span id="progressText">取得中…</span></div></form></div>
+<div class="panel"><div class="panel-title"><span class="stat-icon"><svg><use href="#i-import"/></svg></span><div><h2>ファイルから追加</h2><p>iPhoneのファイルや写真ライブラリから読み込む</p></div></div><button class="secondary wide" id="fileButton"><svg><use href="#i-plus"/></svg>動画ファイルを選択</button></div>
+</section>
+<section id="settings" class="page" hidden><div class="heading"><div><h1>設定</h1><p>保存方法とアプリの使い方</p></div></div>
+<div class="panel"><h2>オフライン利用</h2><div class="setting-row"><div><b>アプリのオフライン準備</b><p>画面を端末にキャッシュします。</p></div><span id="swStatus" class="tag">確認中</span></div><div class="setting-row"><div><b>ネットワーク接続</b><p>保存済み動画は通信不要で再生できます。</p></div><span id="netStatus" class="tag">確認中</span></div><div class="setting-row"><div><b>ホーム画面へ追加</b><p>Safariの共有メニューから「ホーム画面に追加」を選択してください。</p></div><svg class="setting-icon"><use href="#i-device"/></svg></div><p class="hint">iOSのストレージ管理によりデータが削除される可能性があります。重要な動画はファイルにもバックアップしてください。</p></div>
+<div class="panel"><h2>プライバシー</h2><div class="setting-row"><div><b>Googleアカウント連携</b><p>認証情報は取得しません。</p></div><span class="tag">なし</span></div><div class="setting-row"><div><b>電話番号・連絡先の取得</b><p>入力やアクセスの要求はありません。</p></div><span class="tag">なし</span></div><div class="setting-row"><div><b>広告・アクセス解析</b><p>独自の追跡機能はありません。</p></div><span class="tag">なし</span></div><div class="setting-row"><div><b>動画データの保存先</b><p>ブラウザの端末内ストレージ</p></div><span class="tag">ローカル</span></div><p class="hint">動画URLの取得時は接続先に通常の通信情報が送信されます。サイトの初回アクセスにはインターネット接続が必要です。</p></div></section>
+</main></div>
+<nav class="bottomnav" aria-label="モバイルナビゲーション"><button data-page="library" class="active"><svg><use href="#i-folder"/></svg>ライブラリ</button><button data-page="add"><svg><use href="#i-plus"/></svg>追加</button><button data-page="settings"><svg><use href="#i-settings"/></svg>設定</button></nav>
+<input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.m4v" multiple hidden>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="player"><div class="dialog-head"><h2 id="playerTitle">再生</h2><button class="iconbtn" id="closePlayer" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div><video id="video" controls playsinline preload="metadata"></video><p id="playerMeta" class="hint"></p></dialog>
+<dialog id="editDialog"><div class="dialog-head"><h2>動画の管理</h2><button class="iconbtn" id="closeEdit" aria-label="閉じる"><svg><use href="#i-close"/></svg></button></div><form id="editForm"><label for="editName">動画名</label><input id="editName" required maxlength="120"><button class="primary wide">変更を保存</button></form><button class="secondary wide" id="export"><svg><use href="#i-download"/></svg>ファイルとして保存</button><button class="danger wide" id="delete"><svg><use href="#i-trash"/></svg>動画を削除</button></dialog>
+<script src="./app.js" defer></script></body></html>

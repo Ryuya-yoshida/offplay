@@ -1,0 +1,5 @@
+const CACHE='offplay-shell-v1';
+const SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('offplay-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;const inScope=new URL(event.request.url).pathname.startsWith(new URL(self.registration.scope).pathname);if(!inScope)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(event.request.mode==='navigate'){try{const response=await fetch(event.request);return response.ok?response:(await cache.match('./index.html')||response)}catch{return await cache.match('./index.html')||Response.error()}}return await cache.match(event.request)||fetch(event.request)})())});
